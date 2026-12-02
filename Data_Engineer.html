@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Смычков Роман — Data Engineer</title>
+  <meta name="description" content="Python Data Engineer — data pipelines. Python, SQL, ClickHouse, AI optimizations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+      --bg: #17181a;
+      --paper: #1e1f22;
+      --ink: #e7e7e9;
+      --muted: #97989e;
+      --line: #35363a;
+      --line-soft: #292a2d;
+      --accent: #c7c8cc;
+      --accent-soft: #aeb2bb;
+
+      --sev-info: #9aa0a6;
+      --sev-low: #7fae6e;
+      --sev-middle: #c9b458;
+      --sev-high: #cf8a5a;
+      --sev-crit: #c06a67;
+    }
+    
+    .summary {
+      max-width: 730px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .summary strong {
+      color: var(--ink);
+    }
+
+    .target-note {
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); }
+    body {
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- top bar: ФИО и контакты ---- */
+    .top {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .top-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+    .top-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 0.8rem;
+    }
+    .top-contacts a {
+      color: var(--muted);
+      border-bottom: none;
+    }
+    .top-contacts a:hover { color: var(--ink); }
+
+    main { max-width: 760px; margin: 0 auto; padding: 28px 24px 24px; }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .role { font-size: 1.5rem; font-weight: 600; }
+    .role .sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    section { margin-bottom: 30px; }
+    hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
+    p, li { font-size: 0.93rem; }
+    ul { padding-left: 1.15em; margin-top: 8px; }
+    li { margin-bottom: 3px; }
+    .meta { color: var(--muted); font-size: 0.88rem;}
+    h3.grp {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 9px;
+    }
+    h3.grp + .plain { margin-bottom: 22px; }
+    .plain { padding-left: 1.15em; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+    a:hover { border-bottom-color: var(--accent); }
+
+    .also {
+      margin-left: 9px;
+      font-size: 0.8em;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    code {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 0.78rem;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      color: var(--muted);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* ---- experience ---- */
+    .proj {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 20px 22px 22px;
+    }
+    .proj + .proj { margin-top: 16px; }
+    .proj-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .proj-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+    .dur {
+      flex: none;
+      margin-top: 2px;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      /* text-transform: uppercase; */
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dur.bare {
+      margin-top: 2px;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      padding: 1px 0 1px 11px;
+      border: none;
+      border-left: 1px solid var(--line);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .proj-link { font-size: 0.84rem; margin-top: 3px; }
+    .proj-badges {
+      display: flex;
+      flex: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .why {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    .why-h {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .why p { font-size: 0.9rem; color: var(--muted); }
+    /* nested description: heading -> ul > ul */
+    .desc { list-style: none; padding-left: 0; margin-top: 16px; }
+    .desc > li {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 15px;
+    }
+    .desc > li:last-child { margin-bottom: 0; }
+    .desc ul {
+      list-style: disc;
+      padding-left: 1.2em;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    .desc ul li { font-size: 0.93rem; color: var(--ink); margin-bottom: 3px; }
+    .desc ul ul { list-style: circle; margin: 4px 0 7px; }
+    .desc ul ul li { font-size: 0.9rem; color: var(--ink); }
+    /* tinycaps annotation */
+    .tc {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.6;
+      margin-left: 9px;
+      white-space: nowrap;
+    }
+    /* hover hint: footnote-style marker instead of underline */
+    .hint { position: relative; cursor: help; }
+    .hint::after {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.38;
+      margin-left: 6px;
+      vertical-align: super;
+      transition: opacity 0.13s;
+    }
+    .hint:hover, .hint:focus { outline: none; }
+    .hint:hover::after, .hint:focus::after { opacity: 0.9; }
+    .tip {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 9px);
+      width: max-content;
+      max-width: 320px;
+      padding: 9px 12px;
+      background: #101113;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.45;
+      letter-spacing: normal;
+      text-transform: none;
+      text-align: left;
+      color: var(--ink);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.13s;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hint:hover .tip, .hint:focus .tip { opacity: 1; visibility: visible; }
+
+    /* ---- bug bounty charts ---- */
+    .bb-box {
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 10px 16px 16px;
+      margin-top: 14px;
+      min-inline-size: 0;
+    }
+    .bb-sep {
+      border: none;
+      border-top: 1px solid rgba(231, 231, 233, 0.1);
+      margin: 20px 0 0;
+    }
+    .bb-box legend {
+      margin-inline: auto;
+      padding: 0 10px;
+      font-size: 0.8rem;
+      letter-spacing: 0.09em;
+      /* text-transform: uppercase; */
+      color: var(--muted);
+    }
+    .bb-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .chart {
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      padding: 13px 15px 15px;
+    }
+    .chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 13px;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      height: 96px;
+      align-items: end;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+      cursor: default;
+    }
+    .num {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      transition: color 0.15s, font-weight 0.15s;
+    }
+    .bar {
+      width: 100%;
+      max-width: 26px;
+      border-radius: 2px 2px 0 0;
+      transition: filter 0.15s;
+      min-height: 2px;
+    }
+    .col:hover .bar { filter: brightness(1.3); }
+    .col:hover .num { color: var(--ink); font-weight: 700; }
+    .axis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 7px;
+    }
+    .axis span {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .bar.info   { background: var(--sev-info); }
+    .bar.low    { background: var(--sev-low); }
+    .bar.middle { background: var(--sev-middle); }
+    .bar.high   { background: var(--sev-high); }
+    .bar.crit   { background: var(--sev-crit); }
+
+    @media (max-width: 620px) {
+      .bb-charts { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    .note {
+  display: block;
+  margin: 5px 0 2px;
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.note b { color: var(--ink); font-weight: 600; }
+    /* ---- skills grid ---- */
+
+    .skill-topic {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* ---- restored: подсветка ненулевых значений в графиках ---- */
+    .num.hit { color: var(--ink); font-weight: 500; }
+
+    /* ---- restored: подзадачи хранилищ (приглушённые) ---- */
+    .desc ul.feed-points > li {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* ---- restored: характеристики стенда ---- */
+    .stand-specs {
+      margin: 14px 0 6px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stand-line {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 400;
+    }
+    .stand-line + .stand-line { border-top: 1px solid var(--line-soft); padding-bottom: 5px; padding-top: 5px;}
+    .stand-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      /* color: var(--muted); */
+    }
+    .stand-val { color: var(--ink); }
+    @media (max-width: 620px) {
+      .stand-line { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    /* ---- restored: навыки — однорядные строки вместо сетки карточек ---- */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .skill-row .skill-topic {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .skill-row > ul {
+      flex-basis: 100%;
+      margin: 6px 0 0;
+      padding-left: 1.1em;
+    }
+    .skill-row li {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+    
+    .headline {
+      color: var(--accent-soft);
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    
+      .headline {
+        font-size: 11pt;
+      }
+/* ============================================================
+   PRINT — печатная версия
+   Меняется только оформление: белая бумага, чёрный текст,
+   корректные разрывы страниц. Разметка/отступы не меняются.
+   ============================================================ */
+@media print {
+  @page { size: A4; margin: 8mm 8mm 10mm; }
+
+  /* --- 1. тёмная палитра → печатная --- */
+  :root {
+    --bg: #ffffff;
+    --paper: #ffffff;
+    --ink: #16171a;
+    --muted: #4c4e55;
+    --line: #c2c4ca;
+    --line-soft: #dfe0e4;
+    --accent: #16171a;
+
+    /* серии графиков: чуть темнее, чтобы различались на бумаге */
+    --sev-info: #8b9199;
+    --sev-low: #628d51;
+    --sev-middle: #ac9435;
+    --sev-high: #b3652f;
+    --sev-crit: #9d4a46;
+  }
+
+  html, body { background: #fff !important; }
+  body { color: var(--ink); }
+
+  /* печатаем цвет столбиков графиков, но убираем все тени/свечения */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* --- 2. гасим всё интерактивное и «экранное» --- */
+  .tip { display: none; }           /* всплывающие подсказки */
+  .hint { cursor: auto; }
+  .hint::after { display: none; }   /* маркер-точка у подсказок — на бумаге бессмыслен */
+  .hint:focus, .hint:hover { outline: none; }
+
+  .col:hover .bar { filter: none; }
+  .col:hover .num { color: var(--muted); font-weight: 400; }
+  .num.hit { font-weight: 600; }    /* на бумаге вес надёжнее цвета */
+
+  /* --- 3. явные цвета вместо «прозрачных» экранных --- */
+  a { color: var(--ink); border-bottom-color: var(--line); }
+  .top-contacts a { color: var(--muted); }
+  .top-contacts a:hover { color: var(--muted); }
+
+  code {
+    background: #f3f4f6;
+    border-color: #d3d5da;
+    color: #3d3f46;
+  }
+
+  .dur { background: #fff; }
+  .bb-sep { border-top-color: var(--line); }
+  .bar { min-height: 1.5px; }       /* нулевые значения остаются видимы как штрих */
+
+  /* --- 4. разрывы страниц --- */
+  h2, h3.grp, .proj-head, .chart-title, .why-h, .skill-topic, .stand-label, .bb-box legend {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .chart, .bars, .axis, .stand-specs, .stand-line, .why, .skill-row, .dur {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  li, p { orphans: 2; widows: 2; }
+
+  hr {
+    break-after: avoid;
+    page-break-after: avoid;
+    margin: 18px 0;
+  }
+
+  /* опыт работы: длинный проект должен уметь переноситься */
+  section, .proj, .desc, .desc > li { break-inside: auto; page-break-inside: auto; }
+
+  /* последний блок не тянем на новую страницу «хвостом» одной строки */
+  .proj { margin-bottom: 14px; }
+  section { margin-bottom: 24px; }
+  .proj + .proj { margin-top: 12px; }
+
+  /* --- 5. мелочи --- */
+  a[target="_blank"] { text-decoration: none; }
+  fieldset { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="top-name">Смычков Роман Русланович</span>
+    <nav class="top-contacts">
+      <a href="mailto:mail981120@gmail.com">mail981120@gmail.com</a>
+      <a href="https://t.me/roman_qws" target="_blank" rel="noopener">t.me/roman_qws</a>
+      <a href="https://github.com/RomanSmychkou" target="_blank" rel="noopener">github.com/RomanSmychkou</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Целевая позиция</h2>
+      <div class="proj-head">
+        <div class="role">Data Engineer<span class="sub"></span></div>
+      </div>
+    
+
+      <p class="summary">В личном проекте спроектировал и реализовал схемы хранения, обработки и транспортировки данных с учётом: 
+(1) требований к настройкам хранилища
+(2) практической роли хранилища в процессе работы с данными
+(3) влияния хранилища на производительность пайплайна и скорость доступа к данным
+<br>
+Работал с ClickHouse и Docker
+<br>
+<br>
+Уверенно работаю с Python и обработкой данных.
+<br>
+
+      </p>
+
+    </section>
+
+    <hr>
+    <section>
+      <h2>Образование</h2>
+      <p><b>Брестский государственный технический университет</b></p>
+      <p class="plain">Специальность: Системы управления информацией <span class="meta">(6-05-0612-03)</span><br>
+      Профилизация: Защита информации в компьютерных системах</p>
+      <p class="meta" style="margin-top: 10px;">2025 — н.в., 2 курс</p>
+
+      <!-- дисциплины по курсам — см. TODO.md, нужен учебный план -->
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Опыт работы</h2>
+
+      
+    <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Gate.io Official Python API (SDK) — принятые PR #73–#77</div>
+          <div class="proj-badges">
+            <div class="dur">OpenSource</div><div class="dur">2026</div>
+          </div>
+        </div>
+        <p class="proj-link"><a href="https://github.com/gateio/gatews/pulls?q=author%3ARomanSmychkou" target="_blank" rel="noopener">github.com/gateio/gatews (merged requests)</a></p>
+        <ul class="desc">
+          <li> Содержание commit
+            <ul>
+              <li>Реализация поведения, заявленного в документации биржи</li>
+              <li>Замена stdlib legacy функций, с проверкой обратной совместимости</li>
+              <li>Введение штампов времени на момент получения сырых байтов запроса</li>
+              <li>Создание примеров использования новой функции: замер скорости обработки запросов</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <br><br><br><br>
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Security / Bug Bounty</div>
+          <div class="proj-badges">
+            <div class="dur">Сентябрь 2026 — н.в.</div>
+          </div>
+        </div>
+        <p class="proj-link meta">в составе команды</p>
+        <br>
+        <p>
+        На практике проводил:<br>
+        • Функциональное тестирование клиентской и серверной сторон <br>
+        • Тестирование на предмет технических ошибок реализации<br>
+        • Поиск уязвимостей middleware
+      </p>
+
+        <hr class="bb-sep">
+        <fieldset class="bb-box">
+        <legend>Отправленные отчёты (структурированные, с описанием уязвимости)</legend>
+        <div class="bb-charts">
+
+          <div class="chart">
+            <div class="chart-title">Программное обеспечение</div>
+            <div class="bars">
+              <div class="col" title="info — 0"><span class="num">0</span><div class="bar info" style="height: 0%"></div></div>
+              <div class="col" title="low — 0"><span class="num">0</span><div class="bar low" style="height: 0%"></div></div>
+              <div class="col" title="middle — 3"><span class="num hit">3</span><div class="bar middle" style="height: 68%"></div></div>
+              <div class="col" title="high — 1"><span class="num hit">1</span><div class="bar high" style="height: 22%"></div></div>
+              <div class="col" title="crit — 0"><span class="num">0</span><div class="bar crit" style="height: 0%"></div></div>
+            </div>
+            <div class="axis">
+              <span>info</span><span>low</span><span>middle</span><span>high</span><span>crit</span>
+            </div>
+          </div>
+
+          <div class="chart">
+            <div class="chart-title">Веб-приложения</div>
+            <div class="bars">
+              <div class="col" title="info — 1"><span class="num hit">1</span><div class="bar info" style="height: 23%"></div></div>
+              <div class="col" title="low — 0"><span class="num">0</span><div class="bar low" style="height: 0%"></div></div>
+              <div class="col" title="middle — 0"><span class="num">0</span><div class="bar middle" style="height: 0%"></div></div>
+              <div class="col" title="high — 4"><span class="num hit">4</span><div class="bar high" style="height: 90%"></div></div>
+              <div class="col" title="crit — 0"><span class="num">0</span><div class="bar crit" style="height: 0%"></div></div>
+            </div>
+            <div class="axis">
+              <span>info</span><span>low</span><span>middle</span><span>high</span><span>crit</span>
+            </div>
+          </div>
+
+        </div>
+        </fieldset>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-title">Стенд для анализа рыночных данных: Аудируемый поток обработки данных</div>
+          <div class="proj-badges">
+            <div class="dur">собственный проект</div>
+            <div class="dur">Май 2026 — Август 2026</div>
+          </div>
+        </div>
+        <p class="proj-link"><a href="https://github.com/RomanSmychkou/research-framework" target="_blank" rel="noopener">github.com/RomanSmychkou/research-framework</a></p>
+
+        <ul class="desc">
+          <li>Проблемы, которые решает
+            <ul>
+              <li>Утечки будущего (look-ahead leakage) при обучении ML моделей</li>
+              <li>Ошибки при программной реализации исследований</li>
+              <li>Отсутствие неизменных записей о результатах каждого выполнения</li>
+              <li>Слабый контроль потребляемых ресурсов</li>
+            </ul>
+          </li>
+
+          <li>Решения, которые предоставляет
+            <ul>
+              <li><span class="hint" tabindex="0">Иммутабельные и персистентные записи экспериментов<span class="tip">Эксперимент — граф связанных объектов; foreign key не даёт записать прогон без конфигурации. Аналитический движок такой гарантии не даёт</span></span> <span class="tc">PostgreSQL</span></li>
+              <li>Автоматическое распознавание признаков относительно временной оси <span class="tc">own design</span></li>
+              <li>Защита от объявления заведомо неверного дизайна (Fail-First)</li>
+              <li><span class="hint" tabindex="0">Экономия времени и ресурсов на использовании только фактически необходимых данных<span class="tip"> экономит время на формировании датасета и последующих выборках</span></span> <span class="tc">lazy style</span></li>
+              <li><span class="hint" tabindex="0">Контроль размера ресурсов, потребляемых при транспортировке и вычислении<span class="tip">минимальный загружаемый блок при обращении к БД задаётся в настройке пайплайна, размеры буферов — отдельно на транспортировку и на вычисления. На базовом стенде пайплайн с ClickHouse удерживается в 8–10 GB; Parquet настраивается отдельно</span></span></li>
+            </ul>
+            <div class="stand-specs">
+              <div class="stand-line">
+                <span class="stand-label">Вводные данные</span><span class="stand-val">100 GB+ исходных данных; 100 млн.+ записей</span>
+              </div>
+              <div class="stand-line">
+                <span class="stand-label">Конфигурация стенда</span><span class="stand-val">quad-core CPU, 16 GB dual-channel RAM, 512 GB SSD</span>
+              </div>
+            </div>
+          </li>
+
+          <li><span class="hint" tabindex="0">Оптимизации, применяемые в пайплайне<span class="tip">замеры на объёмах от 100 млн записей — скорость сохраняется и при дальнейшем росте. Замерено на базовом стенде</span></span>
+            <ul>
+                <li>Rust (AI-written): reader + writer (GZ → Parquet) для препроцессинга данных
+                <span class="note"><b>×23</b> скорость — Rust по сравнению с Python (stdlib read + polars parquet write)</span>
+              </li>
+              <li>Настройка схем хранения и доступа
+                <span class="note"><b>×4</b> скорость основных читающих операций по сравнению с baseline — после переучёта требований к хранимым данным и профилирования обращений к БД</span>
+                <ul>
+                  <li>Построение схем доступа и хранения данных в SQL-хранилище: гранулярности блоков, партиционирования, материализованных представлений</li>
+                  <li>Аналогичные оптимизации для Polars (adapter) Parquet Storage</li>
+                </ul>
+              </li>
+              <li>Хранение агрегированных метрик для упрощения расчётов</li>
+              <li>Эффективный дизайн переиспользования данных в Runtime</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="why">
+          <div class="why-h">Состояние проекта</div>
+          <p>Заморожен на этапе MVP. Для применения в реальной работе не хватает: multi-exchanges, контроля качества данных, движка исторической симуляции.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <hr>
+
+    <section>
+      <h2>Технические знания</h2>
+
+      <h3 class="grp">Общая подготовка</h3>
+      <!-- основная масса — теория + опыт поиска багов -->
+      <ul class="plain">
+        <li>Python — Основной язык. <span style="padding-left: 10px;">Знаком базово: PHP, JS, C++ </span></li>
+        <li>Сеть: HTTP, TCP, TLS, DNS</li>
+        <li>Frontend: вёрстка, стили, скрипты и API (JS)</li>
+        <li>Backend: основы, маршрутизация, JWT, устройство брокеров</li>
+        <li>Инфраструктура: middleware, load-balancing, CDN — из практики баг-баунти</li>
+      </ul>
+
+      <h3 class="grp">Ключевые навыки</h3>
+      <div style="height: 5px;"></div>
+      <div class="skill-topic skill-row">Работа с нейросетями <div class="skill-tags"><code>Cursor</code><code>Claude Code</code><code>Deepseek</code></div>
+</div> 
+
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-topic">Python</div>
+          <div class="skill-tags"><code>модульная архитектура</code>
+          <code>IO-bound задачи</code>
+        <code>CPU-bound задачи</code>
+      <code>API-клиенты</code></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-topic">SQL-Family базы данных</div>
+          <div class="skill-tags">
+            <code>Написание схем таблиц</code>
+            <code>Оптимизация запросов</code>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-topic">Тестирование кода</div>
+          <div class="skill-tags">
+            <code>integration</code><code>negative</code><code>parity</code>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-topic">Остальное</div>
+          <div class="skill-tags">
+            <code>Docker</code><code>Git/GitHub</code><code>ETL</code><code>data pipeline</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
